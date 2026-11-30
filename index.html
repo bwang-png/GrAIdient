@@ -109,7 +109,7 @@
   :focus-visible { outline: 3px solid #4298B5; outline-offset: 2px; }
 
   .panel-head { margin-bottom: 14px; }
-  .panel-head p { margin: 0; color: var(--cool-grey); max-width: 70ch; }
+  .panel-head p { margin: 0; color: var(--cool-grey); }
   .tip { font-size: 15px; color: var(--cool-grey); margin: 8px 0 0; }
   .kbd { font-size: 13px; border: 1px solid var(--stone-light); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--white); }
 
@@ -289,7 +289,7 @@
   .grey-table td:first-child { width: 38%; }
   .grey-table .ztag { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; margin-top: 4px; }
   .grey-table textarea { min-height: 56px; font-size: 15px; }
-  .starters { background: var(--white); border: 1px solid var(--sky-line); border-left: 5px solid var(--cardinal); border-radius: 10px; padding: 12px 18px; margin: 0 0 12px; }
+  .starters { background: var(--white); border: 1px solid var(--sky-line); border-left: 5px solid var(--cardinal); border-radius: 10px; padding: 12px 18px; margin: 4px 0 10px; }
   .starters p { margin: 0 0 4px; color: var(--cardinal); font-weight: 700; }
   .starters ul { margin: 0; padding-left: 20px; }
   .save-note { font-size: 14px; opacity: .9; margin: 10px 0 0 !important; }
@@ -445,7 +445,7 @@
     <div id="s3a">
       <div class="panel-head">
         <h2>Step 3a: Place the steps on the GrAIdient</h2>
-        <p>What if students used AI to help with these steps? For each step, reflect on your own comfort level, then drag its sticky note onto the continuum, from <strong>Totally fine</strong> to <strong>Crosses a line</strong>.</p>
+        <p>What if students used AI to help with these steps? For each step, reflect on your own comfort level, then drag its sticky note onto the continuum, from <strong>TOTALLY FINE</strong> to <strong>CROSSES A LINE</strong>.</p>
         <p class="tip">Keyboard: focus a note, press <span class="kbd">1</span>&ndash;<span class="kbd">5</span> to place it, <span class="kbd">&larr;</span> <span class="kbd">&rarr;</span> to fine-tune, <span class="kbd">Delete</span> to return it.</p>
       </div>
       <div class="assign-pill" id="assignPill3"></div>
@@ -483,7 +483,7 @@
     <div id="s3b" hidden>
       <div class="panel-head">
         <h2>Step 3b: Explain your reasoning</h2>
-        <p>Choose a few steps to explain, especially those in the gray area or ones you went back and forth on. Then explain why you placed them where you did.</p>
+        <p>Choose two or more steps, especially those in the gray area or those you went back and forth on, and explain why you placed them where you did.</p>
       </div>
       <p class="pick-instr"><span aria-hidden="true">&#9745;</span> Select the steps to add your reasoning. A reasoning box appears below for each step you select.</p>
       <div class="picker" id="picker"></div>
@@ -524,23 +524,23 @@
         <div class="table-wrap"><table class="grey-table" id="greyTable"></table></div>
       </div>
       <div class="refl">
-        <label for="q1">What principles and values guide your decisions?</label>
+        <label for="q1">What principles and values guided your decisions?</label>
         <textarea id="q1" data-refl="values" rows="4"></textarea>
       </div>
       <div class="refl">
         <label for="q2">What could responsible and ethical AI use look like in your subject area, and why?</label>
         <textarea id="q2" data-refl="ethical" rows="4"></textarea>
       </div>
-      <div class="starters">
-        <p>Sentence starters for your draft stance</p>
-        <ul>
-          <li>You can use AI to ___, and that&rsquo;s okay because ___.</li>
-          <li>Be cautious about ___.</li>
-          <li>Don&rsquo;t let it ___.</li>
-        </ul>
-      </div>
       <div class="refl">
-        <label for="q3">Bring together your answers to the questions above, and write your initial stance on AI in education.</label>
+        <label for="q3">Bring together your answers to the questions above and use the sentence starters below to draft your initial stance on AI in education.</label>
+        <div class="starters">
+          <p>Sentence starters for your draft stance</p>
+          <ul>
+            <li>You can use AI to ___, and that&rsquo;s okay because ___.</li>
+            <li>Be cautious about ___.</li>
+            <li>Don&rsquo;t let it ___.</li>
+          </ul>
+        </div>
         <textarea id="q3" data-refl="stance" rows="5"></textarea>
       </div>
 
@@ -838,7 +838,7 @@
       '<p class="sub">' + (grey.length ? "These are usually the most worth explaining." : "You didn&rsquo;t place any steps in the gray area.") + "</p>" +
       '<div class="pick-list">' + grey.map(pickBtn).join("") + "</div></div>";
     if (ends.length) {
-      html += '<div class="pick-group"><h3>Steps you placed at Totally fine or Crosses a line (' + ends.length + ")</h3>" +
+      html += '<div class="pick-group"><h3>Steps you placed at TOTALLY FINE or CROSSES A LINE (' + ends.length + ")</h3>" +
                 '<div class="pick-list">' + ends.map(pickBtn).join("") + "</div></div>";
     }
     $("picker").innerHTML = html;
@@ -905,15 +905,15 @@
 
     // 1. Where the steps landed
     var parts = [];
-    if (g[0].length) parts.push(g[0].length + " at <strong>Totally fine</strong>");
+    if (g[0].length) parts.push(g[0].length + " at <strong>TOTALLY FINE</strong>");
     if (greyN) parts.push(greyN + " in the gray area");
-    if (g[4].length) parts.push(g[4].length + " at <strong>Crosses a line</strong>");
+    if (g[4].length) parts.push(g[4].length + " at <strong>CROSSES A LINE</strong>");
     sum.push("Of your " + total + " steps, you placed " + andList(parts) + ".");
 
     // 2. Overall shape
     var shift = total >= 4 ? avg(last) - avg(first) : 0;
-    if (shift >= 1) sum.push("Your comfort with AI drops as the assignment goes on: later steps sit closer to <strong>Crosses a line</strong> than earlier ones.");
-    else if (shift <= -1) sum.push("Your comfort with AI rises as the assignment goes on: later steps sit closer to <strong>Totally fine</strong> than earlier ones.");
+    if (shift >= 1) sum.push("Your comfort with AI drops as the assignment goes on: later steps sit closer to <strong>CROSSES A LINE</strong> than earlier ones.");
+    else if (shift <= -1) sum.push("Your comfort with AI rises as the assignment goes on: later steps sit closer to <strong>TOTALLY FINE</strong> than earlier ones.");
     else if (greyN / total >= 0.6) sum.push("Most of your steps are in the gray area, so your comfort likely depends on <em>how</em> AI is used, not just whether it is used.");
     else if (!greyN) sum.push("You saw every step as clear-cut, either fine or off-limits.");
 
@@ -962,7 +962,7 @@
   /* ---------- export ---------- */
   var Q = {
     grey: "Steps in the gray area and your reasoning",
-    values: "What principles and values guide your decisions?",
+    values: "What principles and values guided your decisions?",
     ethical: "What could responsible and ethical AI use look like in your subject area, and why?",
     stance: "My initial stance on AI in education"
   };
@@ -1173,7 +1173,7 @@
     }) : [[para(run("(none)", { i: true })), para("")]]);
     body += para(run(Q.values), "Heading1") + textParas(state.refl.values);
     body += para(run(Q.ethical), "Heading1") + textParas(state.refl.ethical);
-    body += para(run("Bring together your answers to the questions above, and write your initial stance on AI in education."), "Heading1") + textParas(state.refl.stance);
+    body += para(run("Bring together your answers to the questions above and use the sentence starters below to draft your initial stance on AI in education."), "Heading1") + textParas(state.refl.stance);
 
     var NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"';
     var doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ' + NS + "><w:body>" + body +
