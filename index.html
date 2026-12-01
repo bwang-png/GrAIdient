@@ -345,7 +345,10 @@
 
   /* save box */
   .save-box { border: 1px solid var(--sky-line); border-radius: 14px; padding: 20px 24px; margin: 0 0 16px; background: #fff; }
-  .save-box h2 { color: var(--cardinal); margin: 0 0 8px; }
+  .save-box h3 { color: var(--cardinal); font-size: 22px; line-height: 1.28; margin: 0 0 8px; }
+  .save-steps { color: var(--cardinal); margin: 0 0 16px; padding: 6px 0 0 24px; line-height: 1.7; }
+  .save-steps li > span { color: var(--black); }
+  .save-steps li + li { margin-top: 4px; }
   .enc { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; margin: 0 0 12px; cursor: pointer; }
   .enc input { width: 18px; height: 18px; accent-color: var(--black); }
   .save-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
@@ -441,7 +444,7 @@
   body { font-size: 16px; line-height: 1.7; }
   h1, .landing-title { font-family: "Source Sans 3", "Source Sans Pro", Arial, sans-serif; color: var(--cardinal); }
   h2 { font-family: "Source Sans 3", "Source Sans Pro", Arial, sans-serif; font-size: 28px; line-height: 1.28; font-weight: 700; color: var(--cardinal); }
-  .save-box h2 { font-size: 24px; }
+  .save-box h3 { font-size: 22px; }
   h3 { font-size: 22px; line-height: 1.3; color: var(--cardinal); }
   .patterns h3, .summary-h { font-size: 20px; }
   .pick-group h3 { color: var(--black); }
@@ -696,9 +699,12 @@
       </div>
 
       <div class="save-box">
-        <h2>Add your summary to your Playbook</h2>
-        <p class="save-lead">Your work is saved only in this browser. Add your summary to Touchpoint 1 of your Playbook, and then answer the reflection questions there.</p>
-        <p class="save-lead">Select <strong>Download my summary</strong> to save it as an image, or select <strong>Copy my summary</strong> to paste it into your Playbook.</p>
+        <h3>Playbook</h3>
+        <p class="save-lead">Add your work to Playbook Touchpoint 1:</p>
+        <ol class="save-steps">
+          <li><span>Select <strong>Download my summary</strong> or <strong>Copy my summary</strong>, and then paste your summary into Playbook Touchpoint 1. Your work in the activity is saved only in your browser, so add it before you leave this page.</span></li>
+          <li><span>Answer the reflection questions in Touchpoint 1 to draft your initial stance on AI in education.</span></li>
+        </ol>
         <label class="enc"><input type="checkbox" id="encOn" checked> Add a short note of encouragement</label>
         <div class="save-row">
           <button type="button" class="btn" id="pngBtn">Download my summary</button>
@@ -706,14 +712,6 @@
           <span class="copied" id="copied" aria-live="polite"></span>
         </div>
       </div>
-
-      <details class="acc refs">
-        <summary>References</summary>
-        <div class="acc-body">
-          <p>The GrAIdient activity is developed by the Center for Digital Thriving at Harvard Graduate School of Education.</p>
-          <p>Tench, B. &amp; Weinstein, E. (2025). <em><a href="https://www.graidients.ai/about/" target="_blank" rel="noopener" style="color:var(--cardinal)">Graidients 1.0: A framework for making the ethically gray areas of Generative AI visible</a>.</em> Cambridge, MA, USA: Center for Digital Thriving.</p>
-        </div>
-      </details>
 
       <div class="actions">
         <button type="button" class="btn secondary" id="backB">Back to reasoning</button>
