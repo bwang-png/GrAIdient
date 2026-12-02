@@ -273,6 +273,7 @@
   .work textarea#ownInput { min-height: 90px; border: 1px solid #82817F; }
   .assign-pill { background: var(--fog); border-radius: 8px; padding: 8px 14px; margin: 0 0 16px; font-size: 15px; color: var(--cool-grey); }
   .assign-pill b { color: var(--black); }
+  #assignPill2, #assignPill3 { display: table; margin: 4px 0 18px; }
   .kbd-tip { font-size: 14px; color: var(--cool-grey); margin: 8px 0 0; }
 
   .ex-toggle { font: inherit; font-size: 15px; font-weight: 600; color: var(--cool-grey); background: var(--white); border: 1px dashed #82817F; border-radius: 999px; padding: 6px 16px 6px 12px; cursor: pointer; margin: 0 0 18px; display: inline-flex; align-items: center; gap: 8px; }
@@ -578,9 +579,8 @@
       <div class="ex-cards" id="exCards"></div>
     </div>
 
-    <p class="assign-pill" id="assignPill2"></p>
-
     <div class="work">
+      <p class="assign-pill" id="assignPill2"></p>
       <p class="work-label">Your steps</p>
       <div class="sticky-grid" id="stickyGrid" aria-live="polite"></div>
       <button type="button" class="btn secondary add-card" id="addStep">+ Add step</button>
@@ -1228,7 +1228,7 @@
       });
     });
     $("reasonList").innerHTML = items.length ? items.join("") : '<li class="rl-none">You haven&rsquo;t explained any steps yet.</li>';
-    $("assignPill4").innerHTML = "<b>Assignment:</b> " + esc(assignment());
+    $("assignPill4").innerHTML = "<b>Your assignment:</b> " + esc(assignment());
   }
   $("editMap").addEventListener("click", function () { go(3, "a"); });
   $("editWhy").addEventListener("click", function () { go(3, "b"); });
@@ -1305,7 +1305,7 @@
     $("to2").disabled = !a;
     $("hint1").hidden = !!a;
     // step 2
-    ["assignPill2", "assignPill3"].forEach(function (id) { $(id).innerHTML = "<b>Assignment:</b> " + esc(a); });
+    ["assignPill2", "assignPill3"].forEach(function (id) { $(id).innerHTML = "<b>Your assignment:</b> " + esc(a); });
     $("to3").disabled = n < MIN_STEPS;
     $("hint2").textContent = n < MIN_STEPS ? "Add at least " + MIN_STEPS + " steps to continue (" + n + " so far)." : n + " steps";
     // visibility
