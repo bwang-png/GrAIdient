@@ -386,6 +386,11 @@
   .pb-q .example { margin: -2px 0 12px; }
 
   .save-lead { margin: 0 0 10px; }
+  .reflect { border: 1px solid #DAD7CB; border-radius: 20px; padding: 20px 24px 24px; margin: 0 0 22px; background: #fff; }
+  .reflect h3 { color: var(--cardinal); font-size: 22px; line-height: 1.28; margin: 0; }
+  .reflect .pb-q:first-of-type { margin-top: 14px; }
+  .reflect .sbar-hint { font-size: 14px; color: var(--cool-grey); margin: 6px 0 0; }
+  @media (max-width: 600px) { .reflect { padding: 16px 14px 18px; } }
   .summary-card { border: 1px solid #DAD7CB; border-radius: 14px; padding: 20px 22px; margin: 0 0 22px; background: #fff; }
   @media (max-width: 600px) { .summary-card { padding: 14px 12px; } }
   .summary-title { font-family: "Source Serif 4", Georgia, serif; font-weight: 700; font-size: 22px; color: var(--cardinal); margin: 0 0 12px; }
@@ -510,7 +515,7 @@
         <li><button type="button" data-i="1"><span class="node">2</span><span class="plabel">Break it into steps</span></button></li>
         <li><button type="button" data-i="2"><span class="node">3a</span><span class="plabel">Place the steps</span></button></li>
         <li><button type="button" data-i="3"><span class="node">3b</span><span class="plabel">Explain your reasoning</span></button></li>
-        <li><button type="button" data-i="4"><span class="node">3c</span><span class="plabel">Review your summary</span></button></li>
+        <li><button type="button" data-i="4"><span class="node">3c</span><span class="plabel">Draft your stance</span></button></li>
       </ol>
     </div>
   </nav>
@@ -669,21 +674,21 @@
         <button type="button" class="btn secondary" id="backA">Back to the GrAIdient</button>
         <div class="right">
           <span class="hint" id="hint3b"></span>
-          <button type="button" class="btn" id="toC">Next: Review your summary</button>
+          <button type="button" class="btn" id="toC">Next: Draft your stance</button>
         </div>
       </div>
     </div>
 
     <!-- 3c -->
     <div id="s3c" hidden>
-      <h2>Step 3c: Review and save your GrAIdient summary</h2>
+      <h2>Step 3c: Review your GrAIdient and draft your stance</h2>
 
       <div class="todo" role="note" aria-label="What to do">
         <p class="todo-title">What to do</p>
         <ol class="todo-list">
           <li><strong>Review</strong> your GrAIdient summary, including your reasoning.</li>
-          <li><strong>Download or copy</strong> your summary, and add it to Touchpoint 1 of your Playbook.</li>
-          <li><strong>Answer the reflection questions</strong> in your Playbook.</li>
+          <li><strong>Answer the reflection questions</strong> to draft your initial stance on AI in education.</li>
+          <li><strong>Download or copy</strong> your stance, and add it to Touchpoint 1 of your Playbook.</li>
         </ol>
       </div>
 
@@ -698,17 +703,29 @@
         <p class="kbd-tip">Want to change your reasoning? <button type="button" class="linkbtn" id="editWhy">Go back to Step 3b</button></p>
       </div>
 
+      <div class="reflect" id="reflect">
+        <h3>Reflect on your GrAIdient</h3>
+        <div class="pb-q">
+          <label for="q1">What principles and values guided your decisions?</label>
+          <textarea id="q1" class="pb-box" data-refl="values" rows="4"></textarea>
+        </div>
+        <div class="pb-q">
+          <label for="q3">Bring together your GrAIdient summary and your answer to the question above, and draft your initial stance on AI in education.</label>
+          <div id="stanceStarters"></div>
+          <textarea id="q3" class="pb-box" data-refl="stance" rows="5" placeholder="Select a sentence starter, or write your own."></textarea>
+        </div>
+      </div>
+
       <div class="save-box">
         <h3>Playbook</h3>
-        <p class="save-lead">Add your work to Playbook Touchpoint 1:</p>
+        <p class="save-lead">Save your stance and add it to your Playbook:</p>
         <ol class="save-steps">
-          <li><span>Select <strong>Download my summary</strong> or <strong>Copy my summary</strong>, and then paste your summary into Playbook Touchpoint 1. Your work in the activity is saved only in your browser, so add it before you leave this page.</span></li>
-          <li><span>Answer the reflection questions in Touchpoint 1 to draft your initial stance on AI in education.</span></li>
+          <li><span>Select <strong>Download my stance</strong> to save it as a Word document, or select <strong>Copy my stance</strong>.</span></li>
+          <li><span>Add your stance to Playbook Touchpoint 1. Your work in the activity is saved only in your browser, so add it before you leave this page.</span></li>
         </ol>
-        <label class="enc"><input type="checkbox" id="encOn" checked> Add a short note of encouragement</label>
         <div class="save-row">
-          <button type="button" class="btn" id="pngBtn">Download my summary</button>
-          <button type="button" class="btn secondary" id="copyImgBtn">Copy my summary</button>
+          <button type="button" class="btn" id="pngBtn">Download my stance</button>
+          <button type="button" class="btn secondary" id="copyImgBtn">Copy my stance</button>
           <span class="copied" id="copied" aria-live="polite"></span>
         </div>
       </div>
@@ -785,12 +802,7 @@
     { t: "Write the lab report.", x: 0.60, y: 0.12, why: "Helpful for clarity, but risky if AI writes the explanation." },
     { t: "Proofread and format citations.", x: 0.10, y: 0.48, why: "AI help with spelling and citation style doesn\u2019t replace the science." }
   ];
-  var ENCOURAGE = [
-    { pic: "\uD83C\uDF31", msg: "Nice work mapping your thinking. Noticing where AI use feels uncertain is the first step toward a clear, thoughtful stance." },
-    { pic: "\uD83E\uDDED", msg: "Great start! Your stance will keep growing as you test it against real assignments and conversations with colleagues." },
-    { pic: "\uD83D\uDE80", msg: "Thoughtful work. There\u2019s no single right GrAIdient, and naming your reasons is what makes your stance your own." },
-    { pic: "\uD83C\uDF89", msg: "Well done. The gray areas you found are exactly where the best conversations with students begin." }
-  ];
+  var STARTERS = { stance: ["You can use AI to ___, and that\u2019s okay because ___.", "Be cautious about ___.", "Don\u2019t let it ___."] };
   var STORE_KEY = "ail-graidient-v1";
 
   /* ---------------- state ---------------- */
@@ -830,10 +842,10 @@
     return '<span class="zpill" style="background:' + z.bg + ";color:" + z.fg + '"><span class="zsym" aria-hidden="true">' + z.sym + "</span>" + z.label + "</span>";
   }
   function starterBar(target, kind) {
-    return '<div class="sbar" role="group" aria-labelledby="sbl-' + target + '"><p class="sbar-label" id="sbl-' + target + '">You can use the following sentence starters to form your initial stance:</p><div class="sbar-chips">' +
+    return '<div class="sbar" role="group" aria-labelledby="sbl-' + target + '"><p class="sbar-label" id="sbl-' + target + '">Sentence starters for your draft stance</p><div class="sbar-chips">' +
       STARTERS[kind].map(function (t, i) {
         return '<button type="button" class="starter" data-target="' + target + '" data-kind="' + kind + '" data-i="' + i + '">' + esc(t) + "</button>";
-      }).join("") + "</div></div>";
+      }).join("") + '</div><p class="sbar-hint">Select a starter to add it to your draft, and then replace each blank (___) with your own words.</p></div>';
   }
   // Clicking a starter adds it to the box and selects the first blank so the learner can type over it.
   document.addEventListener("click", function (e) {
@@ -1221,175 +1233,64 @@
   $("editMap").addEventListener("click", function () { go(3, "a"); });
   $("editWhy").addEventListener("click", function () { go(3, "b"); });
 
-  /* ---------- export: the GrAIdient summary as an image (download or copy) ---------- */
-  var encPick = Math.floor(Math.random() * ENCOURAGE.length);
-  function encouragement() {
-    if (!$("encOn").checked) return null;
-    var e = ENCOURAGE[encPick], n = cleanSteps().length, r = reasonCount();
-    return { pic: e.pic, msg: e.msg + " You mapped " + n + " step" + (n === 1 ? "" : "s") + " and explained your reasoning for " + r + "." };
-  }
-  function wrap(ctx, text, maxW, maxLines) {
-    var out = [];
-    String(text).split(/\n/).forEach(function (para) {
-      var words = para.split(/\s+/), line = "";
-      words.forEach(function (w) {
-        var t = line ? line + " " + w : w;
-        if (ctx.measureText(t).width <= maxW || !line) line = t; else { out.push(line); line = w; }
-      });
-      out.push(line);
-    });
-    if (maxLines && out.length > maxLines) {
-      out = out.slice(0, maxLines);
-      var l = out[maxLines - 1];
-      while (l && ctx.measureText(l + "…").width > maxW) l = l.slice(0, -1);
-      out[maxLines - 1] = l + "…";
-    }
-    return out;
-  }
-  function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
-  var CARD = "#8C1515", INK = "#2E2D29", GREYT = "#53565A";
-  var SANS = '"Source Sans 3", "Helvetica Neue", Arial, sans-serif', SERIF = '"Source Serif 4", Georgia, serif';
-  function pillW(ctx, z) { ctx.font = "700 11px " + SANS; return Math.min(ctx.measureText(z.sym + "  " + z.label.toUpperCase()).width + 18, 420); }
-  function drawPill(ctx, z, x, y) {
-    var w = pillW(ctx, z);
-    ctx.fillStyle = CARD; rrect(ctx, x, y, w, 20, 10); ctx.fill();
-    ctx.fillStyle = "#fff"; ctx.font = "700 11px " + SANS; ctx.textBaseline = "middle";
-    ctx.fillText(z.sym + "  " + z.label.toUpperCase(), x + 9, y + 10.5); ctx.textBaseline = "top";
-    return w;
-  }
-  // draws the summary; with ctx = null it only measures and returns the height
-  function paintSummary(ctx, W) {
-    var pad = 36, bw = W - pad * 2, y = pad;
-    var m = ctx || document.createElement("canvas").getContext("2d");
-    var draw = !!ctx;
-    m.textBaseline = "top";
-    if (draw) { m.fillStyle = "#fff"; m.fillRect(0, 0, W, 99999); m.fillStyle = CARD; m.fillRect(pad, y, bw, 5); }
-    y += 22;
-    if (draw) { m.fillStyle = CARD; m.font = "700 28px " + SANS; m.fillText("My GrAIdient summary", pad, y); }
-    y += 42;
-    m.font = "16px " + SANS;
-    var aL = wrap(m, "Assignment: " + assignment(), bw);
-    if (draw) { m.fillStyle = INK; aL.forEach(function (l, i) { m.fillText(l, pad, y + i * 22); }); }
-    y += aL.length * 22 + 16;
-
-    // board
-    // same proportions as the learner's board, so notes keep their spacing
-    var LW = layer.clientWidth || 966, LH = layer.clientHeight || 470, cd = cardDims();
-    var bh = Math.round(clamp(LH * bw / LW, 440, 700)), ox = pad, oy = y, colW = bw / 5, axis = 78;
-    var cw = Math.round(cd.w * bw / LW), ch = Math.max(70, Math.round(cd.h * (bh - axis) / (LH - AXIS_H)));
-    if (draw) {
-      m.strokeStyle = "#DAD7CB"; m.lineWidth = 1; rrect(m, ox, oy, bw, bh, 12); m.stroke();
-      m.fillStyle = "#F4F4F4"; rrect(m, ox + colW, oy + 8, colW * 3, bh - axis - 4, 10); m.fill();
-      m.setLineDash([3, 4]); m.strokeStyle = "#969694"; m.lineWidth = 2; m.stroke(); m.setLineDash([]);
-      m.fillStyle = GREYT; m.font = "700 13px " + SANS; m.textAlign = "center"; m.fillText("Gray Area", ox + bw / 2, oy + 16);
-      m.strokeStyle = "#EAEAEA"; m.lineWidth = 1; m.beginPath(); m.moveTo(ox, oy + bh - axis); m.lineTo(ox + bw, oy + bh - axis); m.stroke();
-      m.fillStyle = "#DAD7CB"; m.fillRect(ox + colW / 2, oy + bh - axis + 21, bw - colW, 2);
-      ZONES.forEach(function (z, i) {
-        var cx = ox + colW * (i + 0.5), cy = oy + bh - axis + 22;
-        m.fillStyle = "#fff"; m.beginPath(); m.arc(cx, cy, 17, 0, Math.PI * 2); m.fill();
-        m.fillStyle = CARD; m.beginPath(); m.arc(cx, cy, 14, 0, Math.PI * 2); m.fill();
-        m.fillStyle = "#fff"; m.font = "700 13px " + SANS; m.textBaseline = "middle"; m.fillText(z.sym, cx, cy + 1); m.textBaseline = "top";
-        m.fillStyle = INK; m.font = "700 14px " + SANS; m.fillText(z.label, cx, cy + 22);
-      });
-      m.textAlign = "left";
-      var minY = 36 + ch / 2, maxY = bh - axis - ch / 2 - 6;
-      cleanSteps().forEach(function (st) {
-        var p = state.pos[st.id]; if (!p) return;
-        var x = ox + clamp(p.x * bw - cw / 2, 4, bw - cw - 4), yy = oy + clamp(p.y * bh, minY, maxY) - ch / 2;
-        m.save(); m.shadowColor = "rgba(46,45,41,.28)"; m.shadowBlur = 8; m.shadowOffsetY = 4;
-        m.fillStyle = "#FFE781"; m.fillRect(x, yy, cw, ch); m.restore();
-        m.fillStyle = "#FEDD5C"; m.fillRect(x, yy, cw, 7);
-        m.fillStyle = "#53565A"; m.font = "700 11px " + SANS; m.fillText("Step " + stepNum(st.id), x + 8, yy + 13);
-        m.fillStyle = INK; m.font = "12.5px " + SANS;
-        wrap(m, st.text, cw - 16, 3).forEach(function (l, j) { m.fillText(l, x + 8, yy + 29 + j * 15); });
-      });
-    }
-    y = oy + bh + 26;
-
-    // at a glance
-    if (draw) { m.fillStyle = INK; m.font = "700 18px " + SANS; m.fillText("At a glance", pad, y); }
-    y += 28;
-    m.font = "15.5px " + SANS;
-    var gl = wrap(m, ($("glanceP") || { textContent: "" }).textContent, bw);
-    if (draw) { m.fillStyle = INK; gl.forEach(function (l, i) { m.fillText(l, pad, y + i * 22); }); }
-    y += gl.length * 22 + 20;
-
-    // reasoning
-    if (draw) { m.fillStyle = INK; m.font = "700 18px " + SANS; m.fillText("My reasoning", pad, y); }
-    y += 30;
-    var any = false;
-    grouped().forEach(function (list, zi) {
-      list.forEach(function (st) {
-        var w = (state.why[st.id] || "").trim(); if (!w) return;
-        any = true;
-        m.font = "700 15.5px " + SANS;
-        var sl = wrap(m, "Step " + stepNum(st.id) + ": " + st.text, bw);
-        if (draw) { m.fillStyle = INK; sl.forEach(function (l, i) { m.fillText(l, pad, y + i * 21); }); }
-        y += sl.length * 21 + 2;
-        m.font = "14px " + SANS;
-        if (draw) { m.fillStyle = GREYT; m.fillText(placeText(state.pos[st.id].x), pad, y); }
-        y += 22;
-        m.font = "15.5px " + SANS;
-        var wl = wrap(m, w, bw);
-        if (draw) { m.fillStyle = INK; wl.forEach(function (l, i) { m.fillText(l, pad, y + i * 22); }); }
-        y += wl.length * 22 + 14;
-        if (draw) { m.fillStyle = "#EAEAEA"; m.fillRect(pad, y - 7, bw, 1); }
-      });
-    });
-    if (!any) { if (draw) { m.fillStyle = GREYT; m.font = "15.5px " + SANS; m.fillText("No reasoning added yet.", pad, y); } y += 28; }
-
-    // encouragement
-    var en = encouragement();
-    if (en) {
-      y += 8;
-      m.font = "15.5px " + SANS;
-      var el = wrap(m, en.msg, bw - 90);
-      var bhh = Math.max(70, 40 + el.length * 22);
-      if (draw) {
-        m.fillStyle = "#E8F3F9"; rrect(m, pad, y, bw, bhh, 10); m.fill();
-        m.strokeStyle = "#ACCFE2"; m.lineWidth = 1; rrect(m, pad, y, bw, bhh, 10); m.stroke();
-        m.font = "34px " + SANS; m.fillText(en.pic, pad + 18, y + bhh / 2 - 20);
-        m.fillStyle = INK; m.font = "700 15.5px " + SANS; m.fillText("A note from the GrAIdient", pad + 72, y + 14);
-        m.font = "15.5px " + SANS; el.forEach(function (l, i) { m.fillText(l, pad + 72, y + 36 + i * 22); });
-      }
-      y += bhh + 18;
-    }
-    // credit
-    if (draw) { m.fillStyle = GREYT; m.font = "12.5px " + SANS; m.fillText("GrAIdient activity developed by the Center for Digital Thriving at Harvard Graduate School of Education.", pad, y + 4); }
-    y += 24 + pad;
-    return y;
-  }
-  function summaryCanvas() {
-    var W = 1000, k = 2, H = paintSummary(null, W);
-    var cv = document.createElement("canvas"); cv.width = W * k; cv.height = H * k;
-    var ctx = cv.getContext("2d"); ctx.scale(k, k);
-    paintSummary(ctx, W);
-    return cv;
-  }
+  /* ---------- export: the learner's initial stance (download as Word or copy as text) ---------- */
   function msg(t) { $("copied").textContent = t; }
+  function stanceText() { return ((state.refl && state.refl.stance) || "").trim(); }
   function saveBlob(blob, name) {
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob); a.download = name;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500);
   }
+  // minimal .docx (an uncompressed zip with three parts) so it opens in Word and Google Docs
+  var CRC = (function () { var t = [], c; for (var n = 0; n < 256; n++) { c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(u) { var c = 0xFFFFFFFF; for (var i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+  function zip(files) {
+    var enc = new TextEncoder(), parts = [], central = [], off = 0;
+    function u16(v) { return [v & 255, (v >>> 8) & 255]; }
+    function u32(v) { return [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255]; }
+    files.forEach(function (f) {
+      var name = enc.encode(f.name), data = enc.encode(f.data), crc = crc32(data);
+      var common = [].concat(u16(20), u16(0), u16(0), u16(0), u16(0x21), u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0));
+      var local = new Uint8Array([].concat(u32(0x04034b50), common));
+      parts.push(local, name, data);
+      central.push(new Uint8Array([].concat(u32(0x02014b50), u16(20), common, u16(0), u16(0), u16(0), u32(0), u32(off))), name);
+      off += local.length + name.length + data.length;
+    });
+    var cSize = central.reduce(function (n, p) { return n + p.length; }, 0);
+    var end = new Uint8Array([].concat(u32(0x06054b50), u16(0), u16(0), u16(files.length), u16(files.length), u32(cSize), u32(off), u16(0)));
+    return new Blob(parts.concat(central, [end]), { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+  }
+  function xesc(t) { return String(t).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+  function para(t, o) {
+    o = o || {};
+    var rpr = '<w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>' + (o.b ? "<w:b/>" : "") + (o.color ? '<w:color w:val="' + o.color + '"/>' : "") + '<w:sz w:val="' + (o.sz || 24) + '"/></w:rPr>';
+    return '<w:p><w:pPr><w:spacing w:after="' + (o.after == null ? 160 : o.after) + '"/></w:pPr><w:r>' + rpr + '<w:t xml:space="preserve">' + xesc(t) + "</w:t></w:r></w:p>";
+  }
+  function stanceDocx() {
+    var body = para("My initial stance on AI in education", { b: true, sz: 32, color: "8C1515", after: 120 }) +
+      para("Based on my GrAIdient for this assignment: " + assignment(), { sz: 22, color: "53565A", after: 240 }) +
+      stanceText().split(/\n+/).map(function (l) { return para(l); }).join("");
+    var doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + body +
+      '<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr></w:body></w:document>';
+    return zip([
+      { name: "[Content_Types].xml", data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>' },
+      { name: "_rels/.rels", data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>' },
+      { name: "word/document.xml", data: doc }
+    ]);
+  }
+  function blanksNote() { return stanceText().indexOf("___") >= 0 ? " Your draft still has a blank (___) to fill in." : ""; }
   $("pngBtn").addEventListener("click", function () {
-    try {
-      summaryCanvas().toBlob(function (blob) {
-        if (!blob) { msg("Download was blocked here. Select Copy my summary instead."); return; }
-        saveBlob(blob, "My-GrAIdient-Summary.png");
-        msg("✓ Downloaded My-GrAIdient-Summary.png. Add it to Touchpoint 1 of your Playbook.");
-      }, "image/png");
-    } catch (e) { msg("Download was blocked here. Select Copy my summary instead."); }
+    if (!stanceText()) { msg("Draft your stance first."); $("q3").focus(); return; }
+    try { saveBlob(stanceDocx(), "My-Initial-Stance.docx"); msg("✓ Downloaded My-Initial-Stance.docx. Add your stance to Touchpoint 1 of your Playbook." + blanksNote()); }
+    catch (e) { msg("Download was blocked here. Select Copy my stance instead."); }
   });
   $("copyImgBtn").addEventListener("click", function () {
-    var fail = function () { msg("Copy was blocked here. Select Download my summary instead."); };
+    if (!stanceText()) { msg("Draft your stance first."); $("q3").focus(); return; }
+    var fail = function () { msg("Copy was blocked here. Select Download my stance instead."); };
     try {
-      if (!(navigator.clipboard && window.ClipboardItem)) { fail(); return; }
-      var cv = summaryCanvas();
-      var blobP = new Promise(function (res) { cv.toBlob(res, "image/png"); });
-      navigator.clipboard.write([new ClipboardItem({ "image/png": blobP })])
-        .then(function () { msg("✓ Copied. Paste it into Touchpoint 1 of your Playbook."); }, fail);
+      if (!(navigator.clipboard && navigator.clipboard.writeText)) { fail(); return; }
+      navigator.clipboard.writeText(stanceText()).then(function () { msg("✓ Copied. Paste it into Touchpoint 1 of your Playbook." + blanksNote()); }, fail);
     } catch (e) { fail(); }
   });
   window.addEventListener("beforeprint", function () {
@@ -1414,9 +1315,10 @@
     $("s3a").hidden = state.sub !== "a";
     $("s3b").hidden = state.sub !== "b";
     $("s3c").hidden = state.sub !== "c";
+    document.querySelectorAll("textarea[data-refl]").forEach(function (ta) { if (document.activeElement !== ta) ta.value = (state.refl && state.refl[ta.dataset.refl]) || ""; });
     // progress line
     var cur = curIdx(), reach = maxIdx();
-    var LABELS = ["Identify an assignment", "Break it into steps", "Place the steps", "Explain your reasoning", "Review your summary"];
+    var LABELS = ["Identify an assignment", "Break it into steps", "Place the steps", "Explain your reasoning", "Draft your stance"];
     document.querySelectorAll("#stepper button").forEach(function (b) {
       var i = +b.dataset.i, done = i <= reach && i !== cur;
       b.disabled = i > reach;
@@ -1510,6 +1412,14 @@
     Object.keys(state.why || {}).forEach(function (id) { state.why[id] = strip(state.why[id]); });
     save();
   })();
+
+  /* reflection questions */
+  $("stanceStarters").innerHTML = starterBar("q3", "stance");
+  if (!state.refl) state.refl = { values: "", ethical: "", stance: "" };
+  document.querySelectorAll("textarea[data-refl]").forEach(function (ta) {
+    ta.value = state.refl[ta.dataset.refl] || "";
+    ta.addEventListener("input", function () { state.refl[ta.dataset.refl] = ta.value; save(); });
+  });
 
   /* init */
   $("axisLabels").innerHTML = ZONES.map(function (z) {
