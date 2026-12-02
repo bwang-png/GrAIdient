@@ -379,7 +379,7 @@
   .ex-why li { display: flex; gap: 10px; align-items: baseline; margin: 6px 0; }
 
   @media (max-width: 600px) { .ex-why li { flex-direction: column; gap: 2px; } .ex-why li > .zpill { min-width: 0; } }
-  /* stance starters */
+  /* Stance starters */
   .sbar { display: block; margin: 0 0 8px; }
   .sbar-label { display: block; font-size: 15px; font-weight: 600; color: var(--black); margin: 0 0 6px; }
   .sbar-chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -390,7 +390,8 @@
   .reflect { border: 1px solid #DAD7CB; border-radius: 20px; padding: 20px 24px 24px; margin: 0 0 22px; background: #fff; }
   .reflect h3 { color: var(--cardinal); font-size: 22px; line-height: 1.28; margin: 0; }
   .reflect .pb-q:first-of-type { margin-top: 14px; }
-  .reflect .sbar-hint { font-size: 14px; color: var(--cool-grey); margin: 6px 0 0; }
+  .reflect .sbar-intro { margin: 6px 0 10px; }
+  .reflect .sbar { margin-top: 12px; }
   @media (max-width: 600px) { .reflect { padding: 16px 14px 18px; } }
   .summary-card { border: 1px solid #DAD7CB; border-radius: 14px; padding: 20px 22px; margin: 0 0 22px; background: #fff; }
   @media (max-width: 600px) { .summary-card { padding: 14px 12px; } }
@@ -501,7 +502,6 @@
   <section class="landing" id="landing" aria-labelledby="landingTitle">
     <div class="brandbar" aria-hidden="true"></div>
     <h2 class="landing-title" id="landingTitle">GrAIdient Activity</h2>
-    <p class="landing-lead">The GrAIdient activity helps you develop your own stance on AI in education.</p>
     <button type="button" class="btn" id="startBtn">Start the activity</button>
     <p class="landing-credit">The GrAIdient activity was developed by the <a href="https://www.graidients.ai/about/" target="_blank" rel="noopener">Center for Digital Thriving at Harvard Graduate School of Education</a>.</p>
   </section>
@@ -516,7 +516,7 @@
         <li><button type="button" data-i="1"><span class="node">2</span><span class="plabel">Break it into steps</span></button></li>
         <li><button type="button" data-i="2"><span class="node">3a</span><span class="plabel">Place the steps</span></button></li>
         <li><button type="button" data-i="3"><span class="node">3b</span><span class="plabel">Explain your reasoning</span></button></li>
-        <li><button type="button" data-i="4"><span class="node">3c</span><span class="plabel">Draft your stance</span></button></li>
+        <li><button type="button" data-i="4"><span class="node">3c</span><span class="plabel">Draft your Stance</span></button></li>
       </ol>
     </div>
   </nav>
@@ -566,7 +566,7 @@
     <div class="todo" role="note" aria-label="What to do">
       <p class="todo-title">What to do</p>
       <ol class="todo-list">
-        <li><strong>Break the assignment into the steps</strong> a student would take to complete it.</li>
+        <li><strong>Break the assignment into the steps</strong> a student would need to take to complete it.</li>
         <li><strong>Write one step on each card</strong> below. Select <strong>Add step</strong> to add more cards. Aim for 5&ndash;10 steps.</li>
       </ol>
     </div>
@@ -674,21 +674,21 @@
         <button type="button" class="btn secondary" id="backA">Back to the GrAIdient</button>
         <div class="right">
           <span class="hint" id="hint3b"></span>
-          <button type="button" class="btn" id="toC">Next: Draft your stance</button>
+          <button type="button" class="btn" id="toC">Next: Draft your Stance</button>
         </div>
       </div>
     </div>
 
     <!-- 3c -->
     <div id="s3c" hidden>
-      <h2>Step 3c: Review your GrAIdient and draft your stance</h2>
+      <h2>Step 3c: Review your GrAIdient and draft your Stance</h2>
 
       <div class="todo" role="note" aria-label="What to do">
         <p class="todo-title">What to do</p>
         <ol class="todo-list">
           <li><strong>Review</strong> your GrAIdient summary, including your reasoning.</li>
-          <li><strong>Answer the reflection questions</strong> to draft your initial stance on AI in education.</li>
-          <li><strong>Download or copy</strong> your stance, and add it to Touchpoint 1 of your Playbook.</li>
+          <li><strong>Answer the reflection questions</strong> to draft your initial Stance on AI in education.</li>
+          <li><strong>Download or copy</strong> your Stance, and add it to Touchpoint 1 of your Playbook.</li>
         </ol>
       </div>
 
@@ -710,7 +710,14 @@
           <textarea id="q1" class="pb-box" data-refl="values" rows="4"></textarea>
         </div>
         <div class="pb-q">
-          <label for="q3">Bring together your GrAIdient summary and your answer to the question above, and draft your initial stance on AI in education.</label>
+          <label for="q3">Bring together your GrAIdient summary and your answer to the question above, and draft your initial Stance on AI in education.</label>
+          <p class="sbar-intro">You may choose one of the sentence starters to help you articulate your Stance. Select the sentence starters below and fill in the blanks.</p>
+          <button type="button" class="ex-toggle" aria-expanded="false" aria-controls="exStance">Show me an example</button>
+          <div class="example" id="exStance" hidden>
+            <p class="ex-label">Example</p>
+            <p>For the sunlight lab report, a science teacher might use the sentence starters like this:</p>
+            <p class="ex-quote">&ldquo;You can use AI to check the format of your lab report and the clarity of your writing, and that&rsquo;s okay because it gives you more time for the scientific thinking. Be cautious about using AI to word your hypothesis. Write your prediction first, and use AI only to tighten the wording. Don&rsquo;t let it analyze your data or write your conclusions for you.&rdquo;</p>
+          </div>
           <div id="stanceStarters"></div>
           <textarea id="q3" class="pb-box" data-refl="stance" rows="5" placeholder="Select a sentence starter, or write your own."></textarea>
         </div>
@@ -718,14 +725,14 @@
 
       <div class="save-box">
         <h3>Playbook</h3>
-        <p class="save-lead">Save your stance and add it to your Playbook:</p>
+        <p class="save-lead">Save your Stance and add it to your Playbook:</p>
         <ol class="save-steps">
-          <li><span>Select <strong>Download my stance</strong> to save it as a Word document, or select <strong>Copy my stance</strong>.</span></li>
-          <li><span>Add your stance to Playbook Touchpoint 1. Your work in the activity is saved only in your browser, so add it before you leave this page.</span></li>
+          <li><span>Select <strong>Download my Stance</strong> to save it as a Word document, or select <strong>Copy my Stance</strong>.</span></li>
+          <li><span>Add your Stance to Playbook Touchpoint 1. Your work in the activity is saved only in your browser, so add it before you leave this page.</span></li>
         </ol>
         <div class="save-row">
-          <button type="button" class="btn" id="pngBtn">Download my stance</button>
-          <button type="button" class="btn secondary" id="copyImgBtn">Copy my stance</button>
+          <button type="button" class="btn" id="pngBtn">Download my Stance</button>
+          <button type="button" class="btn secondary" id="copyImgBtn">Copy my Stance</button>
           <span class="copied" id="copied" aria-live="polite"></span>
         </div>
       </div>
@@ -842,10 +849,10 @@
     return '<span class="zpill" style="background:' + z.bg + ";color:" + z.fg + '"><span class="zsym" aria-hidden="true">' + z.sym + "</span>" + z.label + "</span>";
   }
   function starterBar(target, kind) {
-    return '<div class="sbar" role="group" aria-labelledby="sbl-' + target + '"><p class="sbar-label" id="sbl-' + target + '">Sentence starters for your draft stance</p><div class="sbar-chips">' +
+    return '<div class="sbar" role="group" aria-labelledby="sbl-' + target + '"><p class="sbar-label" id="sbl-' + target + '">Sentence starters for your draft Stance</p><div class="sbar-chips">' +
       STARTERS[kind].map(function (t, i) {
         return '<button type="button" class="starter" data-target="' + target + '" data-kind="' + kind + '" data-i="' + i + '">' + esc(t) + "</button>";
-      }).join("") + '</div><p class="sbar-hint">Select a starter to add it to your draft, and then replace each blank (___) with your own words.</p></div>';
+      }).join("") + "</div></div>";
   }
   // Clicking a starter adds it to the box and selects the first blank so the learner can type over it.
   document.addEventListener("click", function (e) {
@@ -1233,7 +1240,7 @@
   $("editMap").addEventListener("click", function () { go(3, "a"); });
   $("editWhy").addEventListener("click", function () { go(3, "b"); });
 
-  /* ---------- export: the learner's initial stance (download as Word or copy as text) ---------- */
+  /* ---------- export: the learner's initial Stance (download as Word or copy as text) ---------- */
   function msg(t) { $("copied").textContent = t; }
   function stanceText() { return ((state.refl && state.refl.stance) || "").trim(); }
   function saveBlob(blob, name) {
@@ -1268,7 +1275,7 @@
     return '<w:p><w:pPr><w:spacing w:after="' + (o.after == null ? 160 : o.after) + '"/></w:pPr><w:r>' + rpr + '<w:t xml:space="preserve">' + xesc(t) + "</w:t></w:r></w:p>";
   }
   function stanceDocx() {
-    var body = para("My initial stance on AI in education", { b: true, sz: 32, color: "8C1515", after: 120 }) +
+    var body = para("My initial Stance on AI in education", { b: true, sz: 32, color: "8C1515", after: 120 }) +
       para("Based on my GrAIdient for this assignment: " + assignment(), { sz: 22, color: "53565A", after: 240 }) +
       stanceText().split(/\n+/).map(function (l) { return para(l); }).join("");
     var doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + body +
@@ -1281,13 +1288,13 @@
   }
   function blanksNote() { return stanceText().indexOf("___") >= 0 ? " Your draft still has a blank (___) to fill in." : ""; }
   $("pngBtn").addEventListener("click", function () {
-    if (!stanceText()) { msg("Draft your stance first."); $("q3").focus(); return; }
-    try { saveBlob(stanceDocx(), "My-Initial-Stance.docx"); msg("✓ Downloaded My-Initial-Stance.docx. Add your stance to Touchpoint 1 of your Playbook." + blanksNote()); }
-    catch (e) { msg("Download was blocked here. Select Copy my stance instead."); }
+    if (!stanceText()) { msg("Draft your Stance first."); $("q3").focus(); return; }
+    try { saveBlob(stanceDocx(), "My-Initial-Stance.docx"); msg("✓ Downloaded My-Initial-Stance.docx. Add your Stance to Touchpoint 1 of your Playbook." + blanksNote()); }
+    catch (e) { msg("Download was blocked here. Select Copy my Stance instead."); }
   });
   $("copyImgBtn").addEventListener("click", function () {
-    if (!stanceText()) { msg("Draft your stance first."); $("q3").focus(); return; }
-    var fail = function () { msg("Copy was blocked here. Select Download my stance instead."); };
+    if (!stanceText()) { msg("Draft your Stance first."); $("q3").focus(); return; }
+    var fail = function () { msg("Copy was blocked here. Select Download my Stance instead."); };
     try {
       if (!(navigator.clipboard && navigator.clipboard.writeText)) { fail(); return; }
       navigator.clipboard.writeText(stanceText()).then(function () { msg("✓ Copied. Paste it into Touchpoint 1 of your Playbook." + blanksNote()); }, fail);
@@ -1318,7 +1325,7 @@
     document.querySelectorAll("textarea[data-refl]").forEach(function (ta) { if (document.activeElement !== ta) ta.value = (state.refl && state.refl[ta.dataset.refl]) || ""; });
     // progress line
     var cur = curIdx(), reach = maxIdx();
-    var LABELS = ["Identify an assignment", "Break it into steps", "Place the steps", "Explain your reasoning", "Draft your stance"];
+    var LABELS = ["Identify an assignment", "Break it into steps", "Place the steps", "Explain your reasoning", "Draft your Stance"];
     document.querySelectorAll("#stepper button").forEach(function (b) {
       var i = +b.dataset.i, done = i <= reach && i !== cur;
       b.disabled = i > reach;
